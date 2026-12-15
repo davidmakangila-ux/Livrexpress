@@ -131,6 +131,23 @@
   animation: pulse-dot 1.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
 }
 
+/* Diaporama du hero : zoom lent sur l'image active et barre de progression */
+@keyframes hero-kenburns {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+.hero-kenburns {
+  animation: hero-kenburns linear forwards;
+}
+@keyframes hero-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.hero-progress {
+  transform-origin: left;
+  animation: hero-progress linear forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

@@ -33,6 +33,43 @@ export const COLORS = {
   accent2: '#5CB82E',
 }
 
+// Diaporama en fond du hero : promotions et activités.
+// Pour remplacer une photo : mettre l'image dans src/assets, l'importer comme heroImage, et la mettre dans `image`.
+// `mobile` : classes de recadrage sur téléphone (facultatif). Les photos Unsplash sont des illustrations provisoires.
+const unsplash = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=2000&q=80`
+
+export const HERO_SLIDES = [
+  {
+    image: heroImage,
+    tag: 'Black Friday',
+    label: 'Mazda Biante · 75 $ / jour',
+    alt: 'Mazda Biante blanche avec son chauffeur',
+    mobile: 'origin-[60%_58%] scale-[1.75] md:origin-center md:scale-100',
+    position: 'object-[50%_52%]',
+  },
+  {
+    image: unsplash('1436491865332-7a61a109cc05'),
+    tag: 'Transfert aéroport',
+    label: 'Accueil à Luano, bagages inclus',
+    alt: 'Aile d’avion au-dessus des nuages',
+  },
+  {
+    image: unsplash('1519741497674-611481863552'),
+    tag: 'Mariages & cérémonies',
+    label: 'Vos invités arrivent ensemble',
+    alt: 'Mariés tenant un bouquet de fleurs',
+  },
+  {
+    image: unsplash('1521791136064-7986c2920216'),
+    tag: 'Entreprises',
+    label: 'Missions et séminaires',
+    alt: 'Poignée de main entre partenaires',
+  },
+]
+
+// Durée d'affichage de chaque image du diaporama (millisecondes)
+export const HERO_SLIDE_DURATION = 6000
+
 export const IMAGES = {
   hero: heroImage,
   manifesto: 'https://images.unsplash.com/photo-1702725542848-ab2f0b29ffae?auto=format&fit=crop&w=2000&q=80',

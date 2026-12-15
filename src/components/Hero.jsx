@@ -1,17 +1,28 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ArrowRight, Phone, Users, Armchair, UserCheck } from 'lucide-react'
 import MagneticButton from './MagneticButton'
-import { BRAND, IMAGES } from '../data'
+import { BRAND, HERO_SLIDES, HERO_SLIDE_DURATION } from '../data'
 import { useQuote } from '../quote/QuoteContext'
+
+const FADE_MS = 1200
 
 export default function Hero() {
   const root = useRef(null)
   const { openQuote } = useQuote()
+  const [active, setActive] = useState(0)
+  const [paused, setPaused] = useState(false)
+
+  // Défilement automatique : la fin de la barre de progression passe à l'image suivante,
+  // ce qui garde la barre et le changement d'image synchronisés (y compris après une pause).
+  // Désactivé si l'utilisateur préfère réduire les animations.
+  const next = () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    setActive((i) => (i + 1) % HERO_SLIDES.length)
+  }
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from('.hero-img', { scale: 1.12, duration: 2.4, ease: 'power3.out' })
       gsap.from('.hero-anim', {
         y: 40,
         opacity: 0,
@@ -26,19 +37,69 @@ export default function Hero() {
 
   return (
     <section id="hero" ref={root} className="relative h-[100dvh] min-h-[640px] w-full overflow-hidden bg-abyss">
-      {/* Image de l'affiche : recadrée sur le véhicule et le chauffeur */}
-      <div className="absolute inset-0 origin-[60%_58%] scale-[1.75] md:origin-center md:scale-100">
-        <img
-          src={IMAGES.hero}
-          alt="Mazda Biante blanche avec son chauffeur"
-          className="hero-img h-full w-full object-cover object-[50%_52%]"
-          fetchPriority="high"
-        />
-      </div>
+      {/* Diaporama de fond : promotions et activités (voir HERO_SLIDES dans data.js) */}
+      {HERO_SLIDES.map((s, i) => (
+        <div
+          key={s.tag}
+          aria-hidden={i !== active}
+          className="absolute inset-0 overflow-hidden transition-opacity ease-in-out"
+          style={{ opacity: i === active ? 1 : 0, transitionDuration: `${FADE_MS}ms` }}
+        >
+          <div className={`absolute inset-0 ${s.mobile ?? ''}`}>
+            <img
+              src={s.image}
+              alt={s.alt}
+              className={`h-full w-full object-cover ${s.position ?? 'object-center'} ${i === active ? 'hero-kenburns' : ''}`}
+              style={{ animationDuration: `${HERO_SLIDE_DURATION + FADE_MS}ms` }}
+              fetchPriority={i === 0 ? 'high' : 'low'}
+              decoding="async"
+            />
+          </div>
+        </div>
+      ))}
       <div className="absolute inset-0 bg-gradient-to-t from-abyss via-abyss/70 to-abyss/30" />
       <div className="absolute inset-0 bg-gradient-to-r from-abyss/90 via-abyss/40 to-transparent" />
       {/* Mobile : masque les textes de l'affiche en bas de l'image */}
       <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-abyss via-abyss/90 to-transparent md:hidden" />
+
+      {/* Indicateur du diaporama : nom de la promo / activité + barres cliquables */}
+      {HERO_SLIDES.length > 1 && (
+        <div
+          className="hero-anim absolute inset-x-6 top-24 z-20 md:left-auto md:right-16 md:w-80"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+        >
+          <p className="flex items-baseline gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ink/60" aria-live="polite">
+            <span className="text-accent">{String(active + 1).padStart(2, '0')} / {String(HERO_SLIDES.length).padStart(2, '0')}</span>
+            <span className="font-bold text-ink">{HERO_SLIDES[active].tag}</span>
+            <span className="hidden truncate sm:inline">· {HERO_SLIDES[active].label}</span>
+          </p>
+          <div className="mt-3 flex gap-1.5">
+            {HERO_SLIDES.map((s, i) => (
+              <button
+                key={s.tag}
+                type="button"
+                onClick={() => setActive(i)}
+                aria-label={`Afficher : ${s.tag}`}
+                aria-current={i === active}
+                className="group relative h-6 flex-1"
+              >
+                <span className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 overflow-hidden rounded-full bg-ink/20 transition-colors group-hover:bg-ink/40">
+                  {i < active && <span className="absolute inset-0 bg-accent/70" />}
+                  {i === active && (
+                    <span
+                      key={active}
+                      className="hero-progress absolute inset-0 bg-accent"
+                      style={{ animationDuration: `${HERO_SLIDE_DURATION}ms`, animationPlayState: paused ? 'paused' : 'running' }}
+                      onAnimationEnd={next}
+                    />
+                  )}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       <div className="relative z-10 flex h-full flex-col justify-end px-6 pb-14 md:px-16 md:pb-20">
         <div className="max-w-4xl">
