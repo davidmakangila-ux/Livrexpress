@@ -67,6 +67,17 @@ export default function Hero() {
               <Phone size={16} /> {BRAND.phone}
             </a>
           </div>
+
+          {/* Offre Black Friday : visible sur mobile et tablette (l'encadré de droite ne s'affiche qu'en grand écran) */}
+          <div className="hero-anim mt-6 inline-flex items-center gap-3 rounded-full border border-accent/40 bg-abyss/60 py-1.5 pl-1.5 pr-4 backdrop-blur-md xl:hidden">
+            <span className="rounded-full bg-accent px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-abyss">
+              Black Friday
+            </span>
+            <span className="text-sm font-semibold text-ink/50 line-through decoration-2">100 $</span>
+            <span className="text-lg font-extrabold italic text-accent">
+              75 $<span className="ml-1 text-xs font-semibold not-italic text-ink/70">/ jour</span>
+            </span>
+          </div>
         </div>
 
         <dl className="hero-anim absolute bottom-20 right-16 hidden w-56 flex-col gap-3 xl:flex">
