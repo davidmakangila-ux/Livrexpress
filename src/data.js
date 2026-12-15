@@ -51,7 +51,7 @@ export const VEHICLES = [
     id: 'biante',
     name: 'Mazda Biante',
     seats: 8,
-    pricePerDay: 100,
+    pricePerDay: 75,
     perks: ['8 places', 'Confort familial', 'Chauffeur professionnel'],
   },
 ]
@@ -79,7 +79,7 @@ export const FEATURES = {
   },
   scheduler: {
     title: 'Réservez à la journée',
-    desc: '100 $ par jour, chauffeur inclus. Choisissez vos dates, on s’occupe du reste.',
+    desc: '75 $ par jour, chauffeur inclus. Choisissez vos dates, on s’occupe du reste.',
   },
 }
 
@@ -117,7 +117,7 @@ export const PRICING = [
   },
   {
     name: 'Mazda Biante',
-    price: '100 $',
+    price: '75 $',
     unit: 'par jour · avec chauffeur',
     for: 'Spacieuse, confortable, 8 places',
     featured: true,

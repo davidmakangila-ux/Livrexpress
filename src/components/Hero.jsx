@@ -83,8 +83,12 @@ export default function Hero() {
               </div>
             </div>
           ))}
-          <div className="lime-gradient flex items-center rounded-2xl px-5 py-3 text-abyss">
-            <span className="text-2xl font-extrabold italic">100 $</span>
+          <div className="lime-gradient relative mt-3 flex items-center rounded-2xl px-5 pb-3 pt-4 text-abyss">
+            <span className="absolute -top-3 left-4 rounded-full bg-abyss px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-accent ring-1 ring-accent/60">
+              Black Friday
+            </span>
+            <span className="mr-2 text-base font-semibold line-through decoration-2 opacity-60">100 $</span>
+            <span className="text-2xl font-extrabold italic">75 $</span>
             <span className="ml-1 text-sm font-semibold">/ jour</span>
           </div>
         </dl>

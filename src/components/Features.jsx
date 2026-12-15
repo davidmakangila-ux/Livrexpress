@@ -173,7 +173,7 @@ function Scheduler() {
     <div ref={box} className="relative h-56 rounded-[1.5rem] border border-ink/10 bg-raised p-5">
       <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-ink/50">
         <span>Mazda Biante</span>
-        <span>100 $ / jour</span>
+        <span>75 $ / jour</span>
       </div>
       <div className="mt-5 grid grid-cols-7 gap-1.5">
         {DAYS.map((d, i) => (
